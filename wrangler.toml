@@ -1,0 +1,18 @@
+name = "team-auction"
+main = "worker/index.ts"
+compatibility_date = "2024-09-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "AUCTION_ROOM"
+class_name = "AuctionRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuctionRoom"]
+
+[dev]
+port = 1999
